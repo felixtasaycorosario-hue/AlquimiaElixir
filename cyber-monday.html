@@ -80,8 +80,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .hello{font-family:"Playfair Display","Didot",Georgia,serif;font-weight:700;font-size:clamp(2.4rem,6.4vw,4.2rem);line-height:1;letter-spacing:.02em}
 .sumscript{font-family:var(--script);color:#f6ea2e;font-size:clamp(4rem,11vw,7.4rem);line-height:.8;margin-top:-.08em;text-shadow:0 2px 10px rgba(20,70,140,.25)}
 .banner .sl3 .wrap{display:flex;flex-direction:column;align-items:center;gap:0}
-.lockup{display:flex;flex-direction:column;align-items:center}
-.sumscript{transform:translateX(-5%)}
+.lockup{}
 .polas{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,2vw,22px);margin-top:20px}
 .pola{margin:0;background:#fff;padding:7px 7px 26px;box-shadow:0 12px 26px rgba(10,50,100,.32);width:clamp(92px,26vw,180px);transform:rotate(var(--r));animation:bob 4.5s ease-in-out infinite alternate}
 .pola img{display:block;width:100%;aspect-ratio:284/540;object-fit:cover;object-position:center 30%}
@@ -93,8 +92,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .sumbottom{display:flex;flex-direction:column;align-items:center}
 @media (min-width:820px){
   .banner .sl3 .wrap{padding-block:24px 52px}
-  .hello{font-size:3.6rem}
-  .sumscript{font-size:6rem;margin-top:-.2em}
   .pola{width:122px}
   .polas{margin-top:12px}
   .sl3 .cta{margin-top:16px}
@@ -261,6 +258,13 @@ footer a:hover{color:var(--accent)}
 .wafab span{font-size:.9rem;font-weight:500;padding-right:6px;white-space:nowrap}
 @media (max-width:600px){.wafab span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* títulos en una sola línea: palabra en mayúsculas + palabra en caligrafía, lado a lado */
+.banner .tline{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:16px;row-gap:0;margin:0 0 12px}
+.banner .tline > *{margin:0;transform:none}
+.banner .tline .black{font-size:clamp(1.1rem,3vw,2.2rem)}
+.banner .tline .hello{font-size:clamp(1.6rem,4.2vw,3.2rem)}
+.banner .tline .script,.banner .tline .sumscript{font-size:clamp(2.9rem,8vw,6rem);line-height:1.15}
+@media (max-width:370px){.banner .tline{column-gap:10px}.banner .tline .script,.banner .tline .sumscript{font-size:2.5rem}}
 </style>
 
 <nav class="pad"><div class="wrap">
@@ -279,8 +283,7 @@ footer a:hover{color:var(--accent)}
   <div class="snow" aria-hidden="true"></div>
   <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
   <div class="wrap">
-  <p class="black">NAVIDAD</p>
-  <h1 class="script">Alquimia</h1>
+  <div class="tline"><p class="black">NAVIDAD</p><h1 class="script">Alquimia</h1></div>
   <p class="pill">Todo <b>diciembre</b></p>
   <p class="off">15%<small>OFF</small></p>
   <p class="sub">En toda la colección Joyas Alquimia</p>
@@ -291,8 +294,7 @@ footer a:hover{color:var(--accent)}
   <div class="snow" aria-hidden="true"></div>
   <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
   <div class="wrap">
-  <p class="black">PLATA 950</p>
-  <p class="script">Navidad</p>
+  <div class="tline"><p class="black">PLATA 950</p><p class="script">Navidad</p></div>
   <p class="pill">Todo <b>diciembre</b></p>
   <p class="off">10%<small>OFF</small></p>
   <p class="sub">En toda la Colección Plata 950</p>
@@ -303,7 +305,7 @@ footer a:hover{color:var(--accent)}
   <img class="palm" src="img/summer-palma.jpg" alt="" aria-hidden="true">
   <img class="flor" src="img/summer-flor.jpg" alt="" aria-hidden="true">
   <div class="wrap">
-  <div class="lockup"><p class="hello">HELLO</p><p class="sumscript">Summer</p></div>
+  <div class="tline"><p class="hello">HELLO</p><p class="sumscript">Summer</p></div>
   <div class="polas">
     <figure class="pola"><img src="img/summer-p1.jpg" alt="Pulsera de cuentas durazno"></figure>
     <figure class="pola"><img src="img/summer-p2.jpg" alt="Pulsera de cuentas amarillas con corazón dorado"></figure>
