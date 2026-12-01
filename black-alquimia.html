@@ -2,12 +2,12 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cyber Monday Alquimia</title>
+<title>Navidad Alquimia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap">
 <style>
-/* Layout: banner tipo póster de las gráficas de redes (foto atenuada, CYBER MONDAY + Alquimia en caligrafía, 15% OFF, alerta en pedrería roja); debajo la colección completa al 15% por categoría y bolsa lateral con pedido por WhatsApp. */
+/* Layout: banner navideño tipo póster (foto en verde pino, nieve dorada, esferas colgantes, NAVIDAD + Alquimia en caligrafía, 15% OFF todo diciembre); debajo la colección completa al 15% por categoría y bolsa lateral con pedido por WhatsApp. */
 :root{
   --bg:#efe7dc; --surface:#e6dccd; --fg:#3a2e25; --muted:#7d6b5c; --line:#cbbba7;
   --accent:#a0521f; --red:#b8122b;
@@ -53,7 +53,25 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 /* banner */
 .banner{position:relative;color:var(--paper);background:var(--ink);overflow:hidden;isolation:isolate}
 .banner::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner.jpg) center 45%/cover no-repeat}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,23,20,.55),rgba(28,23,20,.72) 60%,rgba(28,23,20,.9))}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,40,29,.66),rgba(13,40,29,.8) 58%,rgba(9,28,20,.94))}
+.banner .wrap{position:relative;z-index:1}
+.snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 95px 120px,#f6dfa4,transparent),radial-gradient(2px 2px at 165px 60px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 205px,#f6dfa4,transparent),radial-gradient(1px 1px at 200px 225px,rgba(255,255,255,.7),transparent);
+  background-size:260px 240px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px}}
+.orn{position:absolute;top:0;z-index:0;width:1.5px;background:linear-gradient(#e9cf8e,#b8913f);transform-origin:top center;animation:sway 5s ease-in-out infinite alternate}
+.orn::before{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:6px;margin-left:-5px;background:#c9a45a;border-radius:2px}
+.orn::after{content:"";position:absolute;left:50%;bottom:-33px;width:30px;height:30px;margin-left:-15px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 2.5px,transparent 4px),var(--c);box-shadow:inset -5px -7px 10px rgba(0,0,0,.3)}
+.o1{left:8%;height:54px;--c:radial-gradient(circle at 40% 35%,#e0384f,#8e0b1f)}
+.o2{left:17%;height:104px;--c:radial-gradient(circle at 40% 35%,#f6dc96,#b8872f);animation-delay:-2s}
+.o3{right:16%;height:86px;--c:radial-gradient(circle at 40% 35%,#4f9a73,#1d4d35);animation-delay:-1s}
+.o4{right:7%;height:44px;--c:radial-gradient(circle at 40% 35%,#f6dc96,#b8872f);animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (max-width:640px){.o2,.o3{display:none}.o1{left:6%}.o4{right:6%}}
+.banner .black{color:#e5c77e;-webkit-text-stroke:0;text-shadow:0 2px 12px rgba(0,0,0,.35);letter-spacing:.16em}
+.banner .pill{background:#b8122b;color:#fff}
+@media (prefers-reduced-motion:reduce){.snow,.orn{animation:none}}
 .banner .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:56px 60px}
 .black{font-family:var(--body);font-style:italic;font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);letter-spacing:.06em;line-height:1;color:var(--ink);
   -webkit-text-stroke:1px var(--paper);text-shadow:0 1px 0 rgba(244,241,236,.25)}
@@ -182,24 +200,20 @@ footer a:hover{color:var(--accent)}
 </div></nav>
 
 <div class="alert pad"><div class="wrap">
-  <span class="gem">¡ALERTA!</span>
-  <span class="eyebrow">Cyber Monday · Solo hoy, lunes 30 de noviembre</span>
+  <span class="gem">¡FELIZ NAVIDAD!</span>
+  <span class="eyebrow">15% OFF en toda la colección · Todo diciembre</span>
 </div></div>
 
-<header class="banner pad"><div class="wrap">
-  <p class="black">CYBER MONDAY</p>
+<header class="banner pad">
+  <div class="snow" aria-hidden="true"></div>
+  <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
+  <div class="wrap">
+  <p class="black">NAVIDAD</p>
   <h1 class="script">Alquimia</h1>
-  <p class="pill">Solo hoy <b>30.11</b></p>
+  <p class="pill">Todo <b>diciembre</b></p>
   <p class="off">15%<small>OFF</small></p>
   <p class="sub">En toda la colección</p>
-  <a class="cta" href="#ofertas">Comprar con 15%</a>
-  <div class="clock">
-    <p class="eyebrow" id="cdLabel">La promo termina en</p>
-    <div class="cd" aria-live="off">
-      <div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">00</b><small>horas</small></div>
-      <div><b id="cdM">00</b><small>min</small></div><div><b id="cdS">00</b><small>seg</small></div>
-    </div>
-  </div>
+  <a class="cta" href="#ofertas">Elegir mi regalo</a>
 </div></header>
 
 <div class="pad"><div class="wrap">
@@ -211,7 +225,7 @@ footer a:hover{color:var(--accent)}
 
   <section class="deals" id="ofertas">
     <div class="head">
-      <div><p class="eyebrow">Toda la colección al 15%</p><h2>Elige tus joyas</h2></div>
+      <div><p class="eyebrow">Toda la colección al 15%</p><h2>Elige tus regalos</h2></div>
       <div class="tabs" id="tabs"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -220,7 +234,7 @@ footer a:hover{color:var(--accent)}
   <section class="cond">
     <h2>Condiciones</h2>
     <ul>
-      <li>Válido solo el lunes 30 de noviembre de 2026, hasta las 11:59 p. m., o hasta agotar stock.</li>
+      <li>Válido del 1 al 31 de diciembre de 2026, o hasta agotar stock.</li>
       <li>15% de descuento en todas las piezas disponibles de la colección 2026 – 2027.</li>
       <li>No se acumula con otras promociones.</li>
       <li>El pedido se confirma por WhatsApp y se separa al realizar la transferencia. Entrega en 3 a 5 días hábiles.</li>
@@ -265,7 +279,7 @@ footer a:hover{color:var(--accent)}
   <p class="zcap"><span id="zName"></span><small id="zHint">Toca la foto para acercar</small></p>
 </div>
 <div class="toast" id="toast"></div>
-<a class="wafab" href="https://wa.me/51933682846?text=Hola%20Alquimia%20Elixir%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20promo%20Cyber%20Monday%2015%25%20OFF" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 933 682 846">
+<a class="wafab" href="https://wa.me/51933682846?text=Hola%20Alquimia%20Elixir%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20promo%20de%20Navidad%2015%25%20OFF" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 933 682 846">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 10 5.2 16 5.2s11 4.7 11 10.6-5 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
   <span>¿Dudas? Escríbenos</span>
 </a>
@@ -303,20 +317,6 @@ const D=[
 const $=id=>document.getElementById(id);
 const soles=n=>"S/ "+n.toFixed(2);
 
-/* cuenta regresiva (hora de Lima) */
-const START=Date.parse("2026-11-30T00:00:00-05:00"),END=Date.parse("2026-11-30T23:59:59-05:00");
-function tick(){
-  const now=Date.now();let t;
-  if(now<START){$("cdLabel").textContent="La promo empieza en";t=START-now}
-  else if(now<=END){$("cdLabel").textContent="La promo termina en";t=END-now}
-  else{$("cdLabel").textContent="La promo terminó. Gracias por tu compra";t=0}
-  const s=Math.floor(t/1000);
-  $("cdD").textContent=Math.floor(s/86400);
-  $("cdH").textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
-  $("cdM").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
-  $("cdS").textContent=String(s%60).padStart(2,"0");
-}
-tick();setInterval(tick,1000);
 
 /* colección */
 let tab="todo";
@@ -340,13 +340,13 @@ const get=id=>D.find(d=>d.id===id);
 function text(){
   const l=cart.map(i=>{const d=get(i.id);return `• ${i.q} x ${d.n}${i.col?" ("+i.col+")":""} – ${soles(i.q*d.f)}`});
   const tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
-  return `Hola Alquimia Elixir, quiero hacer este pedido de Cyber Monday (15% OFF):\n${l.join("\n")}\nTotal: ${soles(tot)}`;
+  return `Hola Alquimia Elixir, quiero hacer este pedido de Navidad (15% OFF):\n${l.join("\n")}\nTotal: ${soles(tot)}`;
 }
 function renderCart(){
   const n=cart.reduce((a,i)=>a+i.q,0),tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
   $("count").textContent=n;$("total").textContent=soles(tot);
   $("items").innerHTML=cart.length?cart.map((i,k)=>{const d=get(i.id);return `<div class="item"><img src="img/${d.id}.jpg" alt=""><div>${d.n}<small>${i.col?i.col+" · ":""}${soles(d.f)} c/u</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*d.f)}</span></div>`}).join("")
-    :`<p class="empty">Tu bolsa está vacía. Elige tus joyas con 15% de descuento.</p>`;
+    :`<p class="empty">Tu bolsa está vacía. Elige tus regalos con 15% de descuento.</p>`;
   $("wa").href="https://wa.me/51933682846"+(cart.length?"?text="+encodeURIComponent(text()):"");
   $("copy").disabled=!cart.length;
   try{localStorage.setItem("ae-black",JSON.stringify(cart))}catch(e){}
