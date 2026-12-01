@@ -79,21 +79,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .banner .sl3 .wrap{padding-block:40px 70px}
 .hello{font-family:"Playfair Display","Didot",Georgia,serif;font-weight:700;font-size:clamp(2.4rem,6.4vw,4.2rem);line-height:1;letter-spacing:.02em}
 .sumscript{font-family:var(--script);color:#f6ea2e;font-size:clamp(4rem,11vw,7.4rem);line-height:.8;margin-top:-.08em;text-shadow:0 2px 10px rgba(20,70,140,.25)}
-.pulseras{width:min(340px,100%);margin-top:6px;
-  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
-.banner .sl3 .wrap{display:grid;justify-items:center;grid-template-areas:"hello" "script" "img" "pill" "big" "cta"}
-.hello{grid-area:hello}.sumscript{grid-area:script}.pulseras{grid-area:img}.soonpill{grid-area:pill}.sumbig{grid-area:big}.sl3 .cta{grid-area:cta}
+.banner .sl3 .wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.lockup{display:flex;flex-direction:column;align-items:center}
+.sumscript{transform:translateX(-5%)}
+.line{position:relative;width:100%;display:flex;justify-content:center;margin-top:4px}
+.line::before{content:"";position:absolute;left:-50vw;right:-50vw;top:11.8%;height:5px;border-radius:3px;z-index:-1;
+  background:repeating-linear-gradient(115deg,#f7e4ca 0 3px,#d8b48b 3px 5px);box-shadow:0 1px 2px rgba(20,60,110,.25)}
+.pulseras{width:min(380px,100%);
+  -webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.sumbottom{display:flex;flex-direction:column;align-items:center}
 @media (min-width:820px){
-  .banner .sl3 .wrap{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:40px;grid-template-areas:"hello img" "script img" "pill img" "big img" "cta img";align-items:start;max-width:980px}
-  .banner .sl3 .wrap > *{justify-self:center}
-  .pulseras{width:min(460px,100%);align-self:center}
+  .banner .sl3 .wrap{padding-block:36px 72px}
+  .hello{font-size:4.6rem}
+  .sumscript{font-size:7.6rem;margin-top:-.2em}
+  .pulseras{width:min(560px,64%)}
+  .line{margin-top:-34px}
+  .sl3 .cta{margin-top:16px}
+  .sumbottom{margin-top:-4px}
+  .sl3 .palm{width:260px}.sl3 .flor{width:290px}
 }
 .soonpill{border:1.5px solid rgba(255,255,255,.9);border-radius:999px;padding:7px 24px;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.74rem,1.9vw,.95rem);margin-top:10px}
 .sumbig{display:flex;align-items:center;gap:.3em;font-family:"Playfair Display","Didot",Georgia,serif;font-style:italic;font-weight:700;color:#f6ea2e;font-size:clamp(2.4rem,6.4vw,4rem);line-height:1;margin-top:10px;text-shadow:0 2px 10px rgba(20,70,140,.2)}
 .sumbig svg{width:.55em;height:.45em;flex:none}
 .sumbig svg:last-child{transform:scaleX(-1)}
-.sl3 .cta{background:#f6ea2e;color:#1d4f86;margin-top:22px;justify-self:center;align-self:start}
+.sl3 .cta{background:#f6ea2e;color:#1d4f86;margin-top:22px}
 .sl3 .cta:hover{background:#fff;color:#1d4f86}
 .banner .wrap{position:relative;z-index:1}
 .snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;
@@ -290,12 +300,13 @@ footer a:hover{color:var(--accent)}
   <img class="palm" src="img/summer-palma.jpg" alt="" aria-hidden="true">
   <img class="flor" src="img/summer-flor.jpg" alt="" aria-hidden="true">
   <div class="wrap">
-  <p class="hello">HELLO</p>
-  <p class="sumscript">Summer</p>
-  <img class="pulseras" src="img/summer-pulseras.jpg" alt="Pulseras de cuentas en tonos durazno, amarillo y verde colgadas en un cordel">
+  <div class="lockup"><p class="hello">HELLO</p><p class="sumscript">Summer</p></div>
+  <div class="line"><img class="pulseras" src="img/summer-pulseras.jpg" alt="Pulseras de cuentas en tonos durazno, amarillo y verde colgadas en un cordel"></div>
+  <div class="sumbottom">
   <p class="soonpill">Muy pronto · Nueva colección</p>
   <p class="sumbig"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg>SUMMER<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg></p>
   <a class="cta" href="https://wa.me/51933682846?text=Hola%20Alquimia%20Elixir%2C%20quiero%20que%20me%20avisen%20cuando%20llegue%20la%20Colecci%C3%B3n%20Summer" target="_blank" rel="noopener">Avísame cuando llegue</a>
+  </div>
   </div>
   </section>
  </div>
