@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap">
 <style>
-/* Layout: banner navideño tipo póster (foto en verde pino, nieve dorada, esferas colgantes, NAVIDAD + Alquimia en caligrafía, 15% OFF todo diciembre); debajo la colección completa al 15% por categoría y bolsa lateral con pedido por WhatsApp. */
+/* Layout: banner navideño en slider de 2 diapositivas (Joyas Alquimia 15% en verde pino y dorado; Plata 950 10% en gris plata), nieve y esferas colgantes; debajo pestañas por línea con descuento propio; debajo la colección completa al 15% por categoría y bolsa lateral con pedido por WhatsApp. */
 :root{
   --bg:#efe7dc; --surface:#e6dccd; --fg:#3a2e25; --muted:#7d6b5c; --line:#cbbba7;
   --accent:#a0521f; --red:#b8122b;
@@ -52,8 +52,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 /* banner */
 .banner{position:relative;color:var(--paper);background:var(--ink);overflow:hidden;isolation:isolate}
-.banner::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner.jpg) center 45%/cover no-repeat}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,40,29,.66),rgba(13,40,29,.8) 58%,rgba(9,28,20,.94))}
+.slides{display:grid}
+.slide{grid-area:1/1;position:relative;isolation:isolate;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.slide::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center 45%/cover no-repeat}
+.slide::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--tint)}
+.sl1{--img:url(img/banner.jpg);--tint:linear-gradient(180deg,rgba(13,40,29,.66),rgba(13,40,29,.8) 58%,rgba(9,28,20,.94))}
+.sl2{--img:url(img/s21.jpg);--tint:linear-gradient(180deg,rgba(30,36,44,.6),rgba(26,32,40,.8) 58%,rgba(16,20,26,.94))}
+.sarrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,241,236,.45);background:rgba(20,16,12,.25);color:#f4f1ec;font-size:1.5rem;line-height:1;padding:0 0 3px;cursor:pointer;transition:background .2s}
+.sarrow:hover{background:rgba(244,241,236,.18)}
+.sarrow.prev{left:max(16px,env(safe-area-inset-left,0px))}
+.sarrow.next{right:max(16px,env(safe-area-inset-right,0px))}
+.sdots{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:center;gap:6px}
+.sdots button{width:40px;height:24px;border:none;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.sdots button::before{content:"";width:28px;height:3px;border-radius:2px;background:rgba(244,241,236,.38);transition:background .3s}
+.sdots button[aria-current="true"]::before{background:#f4f1ec}
+@media (max-width:640px){.sarrow{display:none}}
 .banner .wrap{position:relative;z-index:1}
 .snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;
   background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 95px 120px,#f6dfa4,transparent),radial-gradient(2px 2px at 165px 60px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 205px,#f6dfa4,transparent),radial-gradient(1px 1px at 200px 225px,rgba(255,255,255,.7),transparent);
@@ -72,7 +86,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .banner .black{color:#e5c77e;-webkit-text-stroke:0;text-shadow:0 2px 12px rgba(0,0,0,.35);letter-spacing:.16em}
 .banner .pill{background:#b8122b;color:#fff}
 @media (prefers-reduced-motion:reduce){.snow,.orn{animation:none}}
-.banner .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:56px 60px}
+.banner .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:56px 76px}
+.sl2 .black{color:#e4e8ec;background:linear-gradient(180deg,#ffffff,#a9b2bc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.sl2 .pill{background:#e9edf1;color:#1f252c}
+.sl2 .orn{background:linear-gradient(#eef1f4,#97a1ac)}
+.sl2 .orn::before{background:#c3cad1}
+.sl2 .o1{--c:radial-gradient(circle at 40% 35%,#ffffff,#97a1ac)}
+.sl2 .o2{--c:radial-gradient(circle at 40% 35%,#e0384f,#8e0b1f)}
+.sl2 .o3{--c:radial-gradient(circle at 40% 35%,#d7dde3,#6d7884)}
+.sl2 .o4{--c:radial-gradient(circle at 40% 35%,#e0384f,#8e0b1f)}
+.lines{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:24px;max-width:100%}
+.lines button{background:none;border:none;border-radius:999px;padding:9px 18px;font-size:.88rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.lines button em{font-style:normal;font-weight:500;color:var(--red);margin-left:6px}
+.lines button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.lines button[aria-selected="true"] em{color:inherit}
+@media (max-width:480px){.lines{display:flex}.lines button{flex:1;padding:9px 6px;font-size:.82rem}}
+.card .sz{font-size:.8rem;color:var(--muted);margin-top:-6px}
 .black{font-family:var(--body);font-style:italic;font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);letter-spacing:.06em;line-height:1;color:var(--ink);
   -webkit-text-stroke:1px var(--paper);text-shadow:0 1px 0 rgba(244,241,236,.25)}
 .script{font-family:var(--script);font-size:clamp(4.6rem,15vw,10rem);line-height:.9;margin:-.05em 0 .12em;font-weight:400}
@@ -201,10 +230,12 @@ footer a:hover{color:var(--accent)}
 
 <div class="alert pad"><div class="wrap">
   <span class="gem">¡FELIZ NAVIDAD!</span>
-  <span class="eyebrow">15% OFF en toda la colección · Todo diciembre</span>
+  <span class="eyebrow">15% OFF en Joyas Alquimia · 10% OFF en Plata 950 · Todo diciembre</span>
 </div></div>
 
-<header class="banner pad">
+<header class="banner" id="slider" aria-roledescription="carrusel" aria-label="Promociones de Navidad">
+ <div class="slides">
+  <section class="slide sl1 pad on" aria-roledescription="diapositiva" aria-label="1 de 2: Joyas Alquimia 15% OFF">
   <div class="snow" aria-hidden="true"></div>
   <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
   <div class="wrap">
@@ -212,9 +243,27 @@ footer a:hover{color:var(--accent)}
   <h1 class="script">Alquimia</h1>
   <p class="pill">Todo <b>diciembre</b></p>
   <p class="off">15%<small>OFF</small></p>
-  <p class="sub">En toda la colección</p>
-  <a class="cta" href="#ofertas">Elegir mi regalo</a>
-</div></header>
+  <p class="sub">En toda la colección Joyas Alquimia</p>
+  <a class="cta" href="#ofertas" data-goline="alquimia">Elegir mi regalo</a>
+  </div>
+  </section>
+  <section class="slide sl2 pad" aria-roledescription="diapositiva" aria-label="2 de 2: Plata 950 10% OFF">
+  <div class="snow" aria-hidden="true"></div>
+  <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
+  <div class="wrap">
+  <p class="black">PLATA 950</p>
+  <p class="script">Navidad</p>
+  <p class="pill">Todo <b>diciembre</b></p>
+  <p class="off">10%<small>OFF</small></p>
+  <p class="sub">En toda la Colección Plata 950</p>
+  <a class="cta" href="#ofertas" data-goline="plata">Ver joyas de plata</a>
+  </div>
+  </section>
+ </div>
+ <button class="sarrow prev" id="sPrev" aria-label="Promoción anterior">‹</button>
+ <button class="sarrow next" id="sNext" aria-label="Promoción siguiente">›</button>
+ <div class="sdots" id="sDots"><button aria-label="Ver promoción Joyas Alquimia 15%" aria-current="true"></button><button aria-label="Ver promoción Plata 950 10%" aria-current="false"></button></div>
+</header>
 
 <div class="pad"><div class="wrap">
   <section class="strip">
@@ -225,7 +274,7 @@ footer a:hover{color:var(--accent)}
 
   <section class="deals" id="ofertas">
     <div class="head">
-      <div><p class="eyebrow">Toda la colección al 15%</p><h2>Elige tus regalos</h2></div>
+      <div><div class="lines" id="lines" role="tablist" aria-label="Línea de joyas"></div><p class="eyebrow" id="dealsEyebrow">Joyas Alquimia al 15%</p><h2>Elige tus regalos</h2></div>
       <div class="tabs" id="tabs"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -235,7 +284,7 @@ footer a:hover{color:var(--accent)}
     <h2>Condiciones</h2>
     <ul>
       <li>Válido del 1 al 31 de diciembre de 2026, o hasta agotar stock.</li>
-      <li>15% de descuento en todas las piezas disponibles de la colección 2026 – 2027.</li>
+      <li>15% de descuento en todas las piezas disponibles de Joyas Alquimia (colección 2026 – 2027) y 10% en la Colección Plata 950.</li>
       <li>No se acumula con otras promociones.</li>
       <li>El pedido se confirma por WhatsApp y se separa al realizar la transferencia. Entrega en 3 a 5 días hábiles.</li>
     </ul>
@@ -266,7 +315,7 @@ footer a:hover{color:var(--accent)}
   <button class="x" id="dClose" aria-label="Cerrar bolsa">×</button>
   <h3>Tu bolsa</h3>
   <div class="items" id="items"></div>
-  <div class="total"><span>Total con 15%</span><span id="total">S/ 0.00</span></div>
+  <div class="total"><span>Total con descuento</span><span id="total">S/ 0.00</span></div>
   <div class="actions">
     <a class="primary" id="wa" href="https://wa.me/51933682846" target="_blank" rel="noopener">Pedir por WhatsApp</a>
     <button class="ghost" id="copy">Copiar pedido</button>
@@ -312,41 +361,58 @@ const D=[
  ["p47","Pulsera Cuarzo Turquesa Avión","pulsera",50],
  ["p48","Pulsera Cuarzo Jade Ojo Turco","pulsera",50],
  ["p49","Pulsera Cuarzo Jade 11:11","pulsera",50]
-].map(([id,n,c,p,cols])=>({id,n,c,p,cols:cols||[],f:Math.round(p*(100-OFF))/100}));
+].map(([id,n,c,p,cols])=>({id,n,c,p,cols:cols||[],o:OFF,line:"alquimia",f:Math.round(p*(100-OFF))/100}));
+/* Colección Plata 950 al 10%: [imagen, nombre, categoría, precio normal, tamaño] */
+[["s01","Argollas Grandes","arete",75,"3.5 cm"],["s02","Argollas Medianas con Detalle","arete",60,"2 cm"],
+ ["s05","Aretes Reversibles Corazón Negro","arete",50,"Pequeño"],["s07","Aretes Reversibles Corazón Rojo","arete",50,"Pequeño"],
+ ["s08","Aretes Reversibles Corazón Blanco","arete",50,"Pequeño"],["s09","Aretes Reversibles Nudo de Bruja","arete",50,"Pequeño"],
+ ["s10","Pulsera Murano Colores Variados","pulsera",75,"19 cm"],["s11","Pulsera Murano Lila Pastel","pulsera",75,"19 cm"],
+ ["s12","Pulsera Murano Morado","pulsera",65,"19 cm"],["s13","Pulsera Murano Negro","pulsera",65,"19 cm"],
+ ["s15","Pulsera Murano Verde","pulsera",70,"17 cm"],["s16","Pulsera Gemas Fucsia","pulsera",85,"20 cm"],
+ ["s17","Pulsera Gemas Color Variado","pulsera",85,"20 cm"],["s18","Pulsera Siete Chakras","pulsera",75,"19 cm"],
+ ["s19","Pulsera Nudo de Bruja","pulsera",130,"20 cm"],["s20","Pulsera Shakiras Delgada","pulsera",70,"20 cm"],
+ ["s21","Pulsera Charms Amor","pulsera",170,"20 cm"],["s22","Pulsera Charms Viajera","pulsera",170,"20 cm"],
+ ["s23","Pulsera Charms Girl","pulsera",170,"20 cm"]
+].forEach(([id,n,c,p,size])=>D.push({id,n,c,p,cols:[],o:10,line:"plata",size,f:Math.round(p*90)/100}));
+const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:CATS},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}}};
 
 const $=id=>document.getElementById(id);
 const soles=n=>"S/ "+n.toFixed(2);
 
 
 /* colección */
-let tab="todo";
+let tab="todo",line="alquimia";
 function renderTabs(){
-  const o={todo:"Todo",...CATS};
-  $("tabs").innerHTML=Object.entries(o).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tab}">${v}<sup>${k==="todo"?D.length:D.filter(d=>d.c===k).length}</sup></button>`).join("");
+  const o={todo:"Todo",...LINES[line].cats},L=D.filter(d=>d.line===line);
+  $("tabs").innerHTML=Object.entries(o).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tab}">${v}<sup>${k==="todo"?L.length:L.filter(d=>d.c===k).length}</sup></button>`).join("");
+  $("lines").innerHTML=Object.entries(LINES).map(([k,v])=>`<button role="tab" data-line="${k}" aria-selected="${k===line}">${v.name}<em>−${v.off}%</em></button>`).join("");
+  $("dealsEyebrow").textContent=LINES[line].name+" al "+LINES[line].off+"%";
 }
-$("grid").innerHTML=D.map(d=>`<article class="card" data-c="${d.c}">
-  <button class="pic" data-zoom="${d.id}" aria-label="Ampliar foto de ${d.n}"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">−${OFF}%</span><span class="zbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
-  <h3>${d.n}</h3>
+$("grid").innerHTML=D.map(d=>`<article class="card" data-c="${d.c}" data-line="${d.line}">
+  <button class="pic" data-zoom="${d.id}" aria-label="Ampliar foto de ${d.n}"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">−${d.o}%</span><span class="zbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+  <h3>${d.n}</h3>${d.size?`<span class="sz">Plata 950 · ${d.size}</span>`:""}
   <div class="prices"><b>${soles(d.f)}</b><s>${soles(d.p)}</s></div>
   <div class="row">${d.cols.length>1?`<select id="col-${d.id}" aria-label="Color de ${d.n}">${d.cols.map(c=>`<option>${c}</option>`).join("")}</select>`:""}<button class="add" data-add="${d.id}">Añadir</button></div>
 </article>`).join("");
-function applyTab(){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",tab!=="todo"&&c.dataset.c!==tab));renderTabs()}
+function applyTab(){document.querySelectorAll("#grid .card").forEach(c=>c.classList.toggle("hide",c.dataset.line!==line||(tab!=="todo"&&c.dataset.c!==tab)));renderTabs()}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;applyTab()}};
+$("lines").onclick=e=>{const b=e.target.closest("[data-line]");if(b){line=b.dataset.line;tab="todo";applyTab()}};
+document.querySelectorAll("[data-goline]").forEach(a=>a.addEventListener("click",()=>{line=a.dataset.goline;tab="todo";applyTab()}));
 applyTab();
 
 /* bolsa */
 let cart=[];try{cart=(JSON.parse(localStorage.getItem("ae-black"))||[]).filter(i=>D.some(d=>d.id===i.id))}catch(e){}
 const get=id=>D.find(d=>d.id===id);
 function text(){
-  const l=cart.map(i=>{const d=get(i.id);return `• ${i.q} x ${d.n}${i.col?" ("+i.col+")":""} – ${soles(i.q*d.f)}`});
+  const l=cart.map(i=>{const d=get(i.id);return `• ${i.q} x ${d.n}${i.col?" ("+i.col+")":""} (−${d.o}%) – ${soles(i.q*d.f)}`});
   const tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
-  return `Hola Alquimia Elixir, quiero hacer este pedido de Navidad (15% OFF):\n${l.join("\n")}\nTotal: ${soles(tot)}`;
+  return `Hola Alquimia Elixir, quiero hacer este pedido de Navidad:\n${l.join("\n")}\nTotal: ${soles(tot)}`;
 }
 function renderCart(){
   const n=cart.reduce((a,i)=>a+i.q,0),tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
   $("count").textContent=n;$("total").textContent=soles(tot);
-  $("items").innerHTML=cart.length?cart.map((i,k)=>{const d=get(i.id);return `<div class="item"><img src="img/${d.id}.jpg" alt=""><div>${d.n}<small>${i.col?i.col+" · ":""}${soles(d.f)} c/u</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*d.f)}</span></div>`}).join("")
-    :`<p class="empty">Tu bolsa está vacía. Elige tus regalos con 15% de descuento.</p>`;
+  $("items").innerHTML=cart.length?cart.map((i,k)=>{const d=get(i.id);return `<div class="item"><img src="img/${d.id}.jpg" alt=""><div>${d.n}<small>${i.col?i.col+" · ":""}−${d.o}% · ${soles(d.f)} c/u</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*d.f)}</span></div>`}).join("")
+    :`<p class="empty">Tu bolsa está vacía. Elige tus regalos con descuento.</p>`;
   $("wa").href="https://wa.me/51933682846"+(cart.length?"?text="+encodeURIComponent(text()):"");
   $("copy").disabled=!cart.length;
   try{localStorage.setItem("ae-black",JSON.stringify(cart))}catch(e){}
@@ -365,6 +431,23 @@ $("copy").onclick=()=>{const t=text();const ok=()=>toast("Pedido copiado. Pégal
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};
 let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2400)}
 renderCart();
+/* slider del banner */
+(function(){
+  const slides=[...document.querySelectorAll(".slide")],dots=[...$("sDots").children],sl=$("slider");let si=0,timer=null;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i){si=(i+slides.length)%slides.length;
+    slides.forEach((s,k)=>{s.classList.toggle("on",k===si);s.inert=k!==si;s.setAttribute("aria-hidden",String(k!==si))});
+    dots.forEach((d,k)=>d.setAttribute("aria-current",String(k===si)))}
+  function play(){clearInterval(timer);if(!reduce)timer=setInterval(()=>show(si+1),6000)}
+  function stop(){clearInterval(timer)}
+  $("sPrev").onclick=()=>{show(si-1);play()};$("sNext").onclick=()=>{show(si+1);play()};
+  dots.forEach((d,k)=>d.onclick=()=>{show(k);play()});
+  sl.addEventListener("mouseenter",stop);sl.addEventListener("mouseleave",play);
+  sl.addEventListener("focusin",stop);sl.addEventListener("focusout",play);
+  let x0=null;sl.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  sl.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){show(si+(dx<0?1:-1));play()}});
+  show(0);play();
+})();
 /* zoom de fotos */
 const ZB=document.getElementById("zoombox"),ZW=document.getElementById("zWrap"),ZI=document.getElementById("zoomImg");
 function openZoom(src,name){ZI.src=src;ZI.alt=name||"";document.getElementById("zName").textContent=name||"";ZB.classList.remove("in");ZB.hidden=false;
