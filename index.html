@@ -19,6 +19,7 @@
 :root[data-theme="dark"]{--bg:#211a15;--surface:#2c231c;--fg:#ece2d5;--muted:#a8978a;--line:#4a3d33;--accent:#d88a55;--sage:#a3ad8b;--soldout:#e08a72;color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1160px;margin:0 auto}
@@ -127,8 +128,23 @@ footer a:hover{color:var(--accent)}
 .modal{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.35s;
   width:min(900px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;background:var(--bg);display:grid;grid-template-columns:1fr 1fr}
 .modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal .pic{background:var(--surface);aspect-ratio:1;max-width:100%}
-.modal .pic img{width:100%;height:100%;object-fit:cover}
+.modal .pic{background:var(--surface);aspect-ratio:1;max-width:100%;position:relative;overflow:hidden}
+.modal .pic img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+@media (hover:hover){.modal .pic img{transition:transform .25s ease}.modal .pic:hover img{transform:scale(1.8)}}
+/* zoom de fotos: visor a pantalla completa (look oscuro fijo); tocar acerca y al mover se recorre la foto */
+.zbtn{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.88);color:#3a2e25;border:none;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+button.zbtn{pointer-events:auto;cursor:zoom-in}
+.zbtn svg{width:19px;height:19px}
+.zoombox{position:fixed;inset:0;z-index:60;background:rgba(18,13,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.zwrap{overflow:hidden;touch-action:none;cursor:zoom-in;max-width:100%;line-height:0;background:#2a211b}
+.zwrap img{display:block;max-width:min(92vw,760px);max-height:calc(100vh - 150px);width:auto;height:auto;transition:transform .25s ease}
+.zoombox.in .zwrap{cursor:zoom-out}
+.zoombox.in .zwrap img{transform:scale(2.4)}
+.zcap{color:#e9dfd2;font-size:.86rem;letter-spacing:.04em;text-align:center;margin:0}
+.zcap small{display:block;color:#a8978a;font-size:.76rem;margin-top:2px}
+.zclose{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:none;border:none;color:#f4f1ec;font-size:2rem;line-height:1;padding:6px;cursor:pointer}
+
 .modal .info{padding:32px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative}
 .modal h3{font-size:2.1rem;line-height:1.05;padding-right:28px}
 .modal .desc{color:var(--muted);margin:0}
@@ -237,7 +253,7 @@ footer a:hover{color:var(--accent)}
 
 <div class="veil" id="veil"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="pic"><img id="mImg" alt=""></div>
+  <div class="pic" id="mPic"><img id="mImg" alt=""><button class="zbtn" id="mZoom" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   <div class="info">
     <button class="x" id="mClose" aria-label="Cerrar">×</button>
     <p class="eyebrow" id="mCat"></p>
@@ -260,6 +276,11 @@ footer a:hover{color:var(--accent)}
   </div>
   <p class="note">Si WhatsApp no se abre, copia el pedido y envíalo al 933 682 846. La transferencia se realiza antes del envío.</p>
 </aside>
+<div class="zoombox" id="zoombox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="zclose" id="zClose" aria-label="Cerrar foto">×</button>
+  <div class="zwrap" id="zWrap"><img id="zoomImg" alt=""></div>
+  <p class="zcap"><span id="zName"></span><small id="zHint">Toca la foto para acercar</small></p>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -432,6 +453,20 @@ $("copy").onclick=()=>{const t=orderText();
 };
 let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)}
 renderCart();
+/* zoom de fotos */
+const ZB=document.getElementById("zoombox"),ZW=document.getElementById("zWrap"),ZI=document.getElementById("zoomImg");
+function openZoom(src,name){ZI.src=src;ZI.alt=name||"";document.getElementById("zName").textContent=name||"";ZB.classList.remove("in");ZB.hidden=false;
+  try{document.body.style.overflow="hidden"}catch(e){}document.getElementById("zHint").textContent="Toca la foto para acercar";document.getElementById("zClose").focus()}
+function closeZoom(){ZB.hidden=true;ZB.classList.remove("in");document.body.style.overflow=""}
+function zOrigin(e){const r=ZW.getBoundingClientRect();const x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100));ZI.style.transformOrigin=x+"% "+y+"%"}
+ZW.addEventListener("click",e=>{zOrigin(e);ZB.classList.toggle("in");document.getElementById("zHint").textContent=ZB.classList.contains("in")?"Mueve el dedo o el mouse para recorrer la foto · Toca para alejar":"Toca la foto para acercar"});
+ZW.addEventListener("pointermove",e=>{if(ZB.classList.contains("in"))zOrigin(e)});
+ZW.addEventListener("pointerdown",e=>{if(ZB.classList.contains("in"))zOrigin(e)});
+ZB.addEventListener("click",e=>{if(e.target===ZB)closeZoom()});
+document.getElementById("zClose").onclick=closeZoom;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ZB.hidden){closeZoom();e.stopImmediatePropagation()}},true);
+$("mPic").addEventListener("mousemove",e=>{const r=e.currentTarget.getBoundingClientRect();$("mImg").style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"});
+$("mImg").onclick=$("mZoom").onclick=()=>openZoom(cur.img,cur.n);
 /* la franja de la promo desaparece sola cuando termina */
 if(Date.now()>Date.parse("2026-11-30T23:59:59-05:00"))$("promo").hidden=true;
 </script>

@@ -21,6 +21,7 @@
 :root[data-theme="dark"]{--bg:#211a15;--surface:#2c231c;--fg:#ece2d5;--muted:#a8978a;--line:#4a3d33;--accent:#d88a55;--red:#e2475c;color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1160px;margin:0 auto}
@@ -90,6 +91,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .card{display:flex;flex-direction:column;gap:10px;min-width:0}
 .card .pic{aspect-ratio:1;max-width:100%;background:var(--surface);position:relative;overflow:hidden;cursor:pointer;border:none;padding:0}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .pic{cursor:zoom-in}
+/* zoom de fotos: visor a pantalla completa (look oscuro fijo); tocar acerca y al mover se recorre la foto */
+.zbtn{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.88);color:#3a2e25;border:none;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+button.zbtn{pointer-events:auto;cursor:zoom-in}
+.zbtn svg{width:19px;height:19px}
+.zoombox{position:fixed;inset:0;z-index:60;background:rgba(18,13,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.zwrap{overflow:hidden;touch-action:none;cursor:zoom-in;max-width:100%;line-height:0;background:#2a211b}
+.zwrap img{display:block;max-width:min(92vw,760px);max-height:calc(100vh - 150px);width:auto;height:auto;transition:transform .25s ease}
+.zoombox.in .zwrap{cursor:zoom-out}
+.zoombox.in .zwrap img{transform:scale(2.4)}
+.zcap{color:#e9dfd2;font-size:.86rem;letter-spacing:.04em;text-align:center;margin:0}
+.zcap small{display:block;color:#a8978a;font-size:.76rem;margin-top:2px}
+.zclose{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:none;border:none;color:#f4f1ec;font-size:2rem;line-height:1;padding:6px;cursor:pointer}
+
 .card:hover .pic img{transform:scale(1.05)}
 .tag{position:absolute;top:10px;left:10px;font-size:.78rem;font-weight:500;letter-spacing:.06em;padding:3px 10px;background:var(--red);color:#fff}
 .card h3{font-size:1.18rem;line-height:1.2}
@@ -243,6 +259,11 @@ footer a:hover{color:var(--accent)}
   </div>
   <p class="note">Si WhatsApp no se abre, copia el pedido y envíalo al 933 682 846.</p>
 </aside>
+<div class="zoombox" id="zoombox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="zclose" id="zClose" aria-label="Cerrar foto">×</button>
+  <div class="zwrap" id="zWrap"><img id="zoomImg" alt=""></div>
+  <p class="zcap"><span id="zName"></span><small id="zHint">Toca la foto para acercar</small></p>
+</div>
 <div class="toast" id="toast"></div>
 <a class="wafab" href="https://wa.me/51933682846?text=Hola%20Alquimia%20Elixir%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20promo%20Cyber%20Monday%2015%25%20OFF" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 933 682 846">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 10 5.2 16 5.2s11 4.7 11 10.6-5 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
@@ -304,7 +325,7 @@ function renderTabs(){
   $("tabs").innerHTML=Object.entries(o).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tab}">${v}<sup>${k==="todo"?D.length:D.filter(d=>d.c===k).length}</sup></button>`).join("");
 }
 $("grid").innerHTML=D.map(d=>`<article class="card" data-c="${d.c}">
-  <button class="pic" data-add="${d.id}" aria-label="Añadir ${d.n} a la bolsa"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">−${OFF}%</span></button>
+  <button class="pic" data-zoom="${d.id}" aria-label="Ampliar foto de ${d.n}"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">−${OFF}%</span><span class="zbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
   <h3>${d.n}</h3>
   <div class="prices"><b>${soles(d.f)}</b><s>${soles(d.p)}</s></div>
   <div class="row">${d.cols.length>1?`<select id="col-${d.id}" aria-label="Color de ${d.n}">${d.cols.map(c=>`<option>${c}</option>`).join("")}</select>`:""}<button class="add" data-add="${d.id}">Añadir</button></div>
@@ -330,7 +351,8 @@ function renderCart(){
   $("copy").disabled=!cart.length;
   try{localStorage.setItem("ae-black",JSON.stringify(cart))}catch(e){}
 }
-$("grid").onclick=e=>{const b=e.target.closest("[data-add]");if(!b)return;const d=get(b.dataset.add);
+$("grid").onclick=e=>{const z=e.target.closest("[data-zoom]");if(z){const d=get(z.dataset.zoom);openZoom("img/"+d.id+".jpg",d.n);return}
+  const b=e.target.closest("[data-add]");if(!b)return;const d=get(b.dataset.add);
   const sel=$("col-"+d.id);const col=sel?sel.value:(d.cols[0]||null);
   const ex=cart.find(i=>i.id===d.id&&i.col===col);ex?ex.q++:cart.push({id:d.id,col,q:1});
   renderCart();toast(`${d.n}${col?" ("+col+")":""} se añadió a tu bolsa`)};
@@ -343,4 +365,16 @@ $("copy").onclick=()=>{const t=text();const ok=()=>toast("Pedido copiado. Pégal
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};
 let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2400)}
 renderCart();
+/* zoom de fotos */
+const ZB=document.getElementById("zoombox"),ZW=document.getElementById("zWrap"),ZI=document.getElementById("zoomImg");
+function openZoom(src,name){ZI.src=src;ZI.alt=name||"";document.getElementById("zName").textContent=name||"";ZB.classList.remove("in");ZB.hidden=false;
+  try{document.body.style.overflow="hidden"}catch(e){}document.getElementById("zHint").textContent="Toca la foto para acercar";document.getElementById("zClose").focus()}
+function closeZoom(){ZB.hidden=true;ZB.classList.remove("in");document.body.style.overflow=""}
+function zOrigin(e){const r=ZW.getBoundingClientRect();const x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100));ZI.style.transformOrigin=x+"% "+y+"%"}
+ZW.addEventListener("click",e=>{zOrigin(e);ZB.classList.toggle("in");document.getElementById("zHint").textContent=ZB.classList.contains("in")?"Mueve el dedo o el mouse para recorrer la foto · Toca para alejar":"Toca la foto para acercar"});
+ZW.addEventListener("pointermove",e=>{if(ZB.classList.contains("in"))zOrigin(e)});
+ZW.addEventListener("pointerdown",e=>{if(ZB.classList.contains("in"))zOrigin(e)});
+ZB.addEventListener("click",e=>{if(e.target===ZB)closeZoom()});
+document.getElementById("zClose").onclick=closeZoom;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ZB.hidden){closeZoom();e.stopImmediatePropagation()}},true);
 </script>
