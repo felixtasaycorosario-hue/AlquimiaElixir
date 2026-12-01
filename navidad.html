@@ -5,7 +5,7 @@
 <title>Navidad Alquimia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,700&family=Jost:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap">
 <style>
 /* Layout: banner navideño en slider de 2 diapositivas (Joyas Alquimia 15% en verde pino y dorado; Plata 950 10% en gris plata), nieve y esferas colgantes; debajo pestañas por línea con descuento propio; debajo la colección completa al 15% por categoría y bolsa lateral con pedido por WhatsApp. */
 :root{
@@ -68,6 +68,33 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .sdots button::before{content:"";width:28px;height:3px;border-radius:2px;background:rgba(244,241,236,.38);transition:background .3s}
 .sdots button[aria-current="true"]::before{background:#f4f1ec}
 @media (max-width:640px){.sarrow{display:none}}
+.slide{display:flex;flex-direction:column;justify-content:center}
+/* diapositiva 3: Hello Summer (cielo azul, nubes, palmera y flor de la gráfica de redes) */
+.sl3{color:#fff;--tint:none}
+.sl3::before{background:linear-gradient(180deg,#2b8dd8 0%,#4b9fe2 45%,#5aabeb 72%,#7bbcf2 100%)}
+.sl3::after{background:radial-gradient(ellipse 110px 32px at 86% 12%,rgba(255,255,255,.9),transparent 70%),radial-gradient(ellipse 80px 24px at 94% 48%,rgba(255,255,255,.8),transparent 70%),
+  radial-gradient(ellipse 140px 40px at 8% 84%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 90px 26px at 32% 96%,rgba(255,255,255,.7),transparent 70%)}
+.sl3 .palm{position:absolute;left:0;top:0;width:clamp(100px,17vw,210px);z-index:0;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 60%,transparent 92%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 60%,transparent 92%)}
+.sl3 .flor{position:absolute;right:0;bottom:0;width:clamp(110px,19vw,230px);z-index:0;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 62%,transparent 92%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 62%,transparent 92%)}
+.banner .sl3 .wrap{padding-block:40px 70px}
+.hello{font-family:"Playfair Display","Didot",Georgia,serif;font-weight:700;font-size:clamp(2.4rem,6.4vw,4.2rem);line-height:1;letter-spacing:.02em}
+.sumscript{font-family:var(--script);color:#f6ea2e;font-size:clamp(4rem,11vw,7.4rem);line-height:.8;margin-top:-.08em;text-shadow:0 2px 10px rgba(20,70,140,.25)}
+.pulseras{width:min(340px,100%);margin-top:6px;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+.banner .sl3 .wrap{display:grid;justify-items:center;grid-template-areas:"hello" "script" "img" "pill" "big" "cta"}
+.hello{grid-area:hello}.sumscript{grid-area:script}.pulseras{grid-area:img}.soonpill{grid-area:pill}.sumbig{grid-area:big}.sl3 .cta{grid-area:cta}
+@media (min-width:820px){
+  .banner .sl3 .wrap{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:40px;grid-template-areas:"hello img" "script img" "pill img" "big img" "cta img";align-items:start;max-width:980px}
+  .banner .sl3 .wrap > *{justify-self:center}
+  .pulseras{width:min(460px,100%);align-self:center}
+}
+.soonpill{border:1.5px solid rgba(255,255,255,.9);border-radius:999px;padding:7px 24px;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.74rem,1.9vw,.95rem);margin-top:10px}
+.sumbig{display:flex;align-items:center;gap:.3em;font-family:"Playfair Display","Didot",Georgia,serif;font-style:italic;font-weight:700;color:#f6ea2e;font-size:clamp(2.4rem,6.4vw,4rem);line-height:1;margin-top:10px;text-shadow:0 2px 10px rgba(20,70,140,.2)}
+.sumbig svg{width:.55em;height:.45em;flex:none}
+.sumbig svg:last-child{transform:scaleX(-1)}
+.sl3 .cta{background:#f6ea2e;color:#1d4f86;margin-top:22px;justify-self:center;align-self:start}
+.sl3 .cta:hover{background:#fff;color:#1d4f86}
 .banner .wrap{position:relative;z-index:1}
 .snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;
   background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 95px 120px,#f6dfa4,transparent),radial-gradient(2px 2px at 165px 60px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 205px,#f6dfa4,transparent),radial-gradient(1px 1px at 200px 225px,rgba(255,255,255,.7),transparent);
@@ -235,7 +262,7 @@ footer a:hover{color:var(--accent)}
 
 <header class="banner" id="slider" aria-roledescription="carrusel" aria-label="Promociones de Navidad">
  <div class="slides">
-  <section class="slide sl1 pad on" aria-roledescription="diapositiva" aria-label="1 de 2: Joyas Alquimia 15% OFF">
+  <section class="slide sl1 pad on" aria-roledescription="diapositiva" aria-label="1 de 3: Joyas Alquimia 15% OFF">
   <div class="snow" aria-hidden="true"></div>
   <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
   <div class="wrap">
@@ -247,7 +274,7 @@ footer a:hover{color:var(--accent)}
   <a class="cta" href="#ofertas" data-goline="alquimia">Elegir mi regalo</a>
   </div>
   </section>
-  <section class="slide sl2 pad" aria-roledescription="diapositiva" aria-label="2 de 2: Plata 950 10% OFF">
+  <section class="slide sl2 pad" aria-roledescription="diapositiva" aria-label="2 de 3: Plata 950 10% OFF">
   <div class="snow" aria-hidden="true"></div>
   <span class="orn o1" aria-hidden="true"></span><span class="orn o2" aria-hidden="true"></span><span class="orn o3" aria-hidden="true"></span><span class="orn o4" aria-hidden="true"></span>
   <div class="wrap">
@@ -259,10 +286,22 @@ footer a:hover{color:var(--accent)}
   <a class="cta" href="#ofertas" data-goline="plata">Ver joyas de plata</a>
   </div>
   </section>
+  <section class="slide sl3 pad" aria-roledescription="diapositiva" aria-label="3 de 3: Muy pronto, Nueva Colección Summer">
+  <img class="palm" src="img/summer-palma.jpg" alt="" aria-hidden="true">
+  <img class="flor" src="img/summer-flor.jpg" alt="" aria-hidden="true">
+  <div class="wrap">
+  <p class="hello">HELLO</p>
+  <p class="sumscript">Summer</p>
+  <img class="pulseras" src="img/summer-pulseras.jpg" alt="Pulseras de cuentas en tonos durazno, amarillo y verde colgadas en un cordel">
+  <p class="soonpill">Muy pronto · Nueva colección</p>
+  <p class="sumbig"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg>SUMMER<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg></p>
+  <a class="cta" href="https://wa.me/51933682846?text=Hola%20Alquimia%20Elixir%2C%20quiero%20que%20me%20avisen%20cuando%20llegue%20la%20Colecci%C3%B3n%20Summer" target="_blank" rel="noopener">Avísame cuando llegue</a>
+  </div>
+  </section>
  </div>
  <button class="sarrow prev" id="sPrev" aria-label="Promoción anterior">‹</button>
  <button class="sarrow next" id="sNext" aria-label="Promoción siguiente">›</button>
- <div class="sdots" id="sDots"><button aria-label="Ver promoción Joyas Alquimia 15%" aria-current="true"></button><button aria-label="Ver promoción Plata 950 10%" aria-current="false"></button></div>
+ <div class="sdots" id="sDots"><button aria-label="Ver promoción Joyas Alquimia 15%" aria-current="true"></button><button aria-label="Ver promoción Plata 950 10%" aria-current="false"></button><button aria-label="Ver Nueva Colección Summer, muy pronto" aria-current="false"></button></div>
 </header>
 
 <div class="pad"><div class="wrap">
