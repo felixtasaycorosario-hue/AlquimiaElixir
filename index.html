@@ -78,6 +78,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .card.out .pic img{filter:saturate(.55)}
 .badge{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--soldout);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;font-weight:400}
 .card h3{font-size:1.2rem;line-height:1.2}
+.card .sz{font-size:.8rem;color:var(--muted);margin-top:-6px}
+.lines{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:26px;max-width:100%}
+.lines button{background:none;border:none;border-radius:999px;padding:9px 20px;font-size:.88rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.lines button:hover{color:var(--fg)}
+.lines button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.lines button small{font-size:.7rem;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.lines{display:flex}.lines button{flex:1;padding:9px 8px;font-size:.82rem}}
 .card .meta{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .card .price{font-variant-numeric:tabular-nums;font-size:.95rem}
 .dots{display:flex;gap:4px}
@@ -185,15 +192,16 @@ button.zbtn{pointer-events:auto;cursor:zoom-in}
 <a class="promo" id="promo" href="navidad.html"><b>NAVIDAD ALQUIMIA</b> · 15% OFF en toda la colección durante todo diciembre · <u>Ver la promo</u></a>
 <nav><div class="wrap">
   <a class="logo" href="#inicio" style="text-decoration:none">ALQUIMIA ELIXIR</a>
-  <div class="navlinks"><a href="#coleccion" id="navCol">Colección</a><a href="#pedido">Cómo pedir</a><a href="#contacto">Contacto</a></div>
+  <div class="navlinks"><a href="#coleccion" id="navCol">Joyas Alquimia</a><a href="#plata" id="navPlata">Plata 950</a><a href="#pedido">Cómo pedir</a><a href="#contacto">Contacto</a></div>
   <button class="cartbtn" id="openCart" aria-label="Abrir bolsa">Bolsa <b id="count">0</b></button>
 </div></nav>
 
 <main class="wrap">
   <section class="colview" id="viewCol" hidden>
     <a class="back" href="#inicio">← Volver al inicio</a>
+    <div><div class="lines" id="colLines" role="tablist" aria-label="Línea de joyas"></div></div>
     <div class="cathead">
-      <div><p class="eyebrow">Catálogo 2026 – 2027</p><h2 id="colTitle">La colección</h2><p class="colcount" id="colCount"></p></div>
+      <div><p class="eyebrow" id="colEyebrow">Catálogo 2026 – 2027</p><h2 id="colTitle">La colección</h2><p class="colcount" id="colCount"></p></div>
       <div class="tools">
         <div class="filters" id="filters"></div>
         <label class="toggle"><input type="checkbox" id="onlyStock"> Ocultar agotados</label>
@@ -222,12 +230,13 @@ button.zbtn{pointer-events:auto;cursor:zoom-in}
   </section>
 
   <section class="cat" id="destacados">
+    <div><div class="lines" id="homeLines" role="tablist" aria-label="Línea de joyas"></div></div>
     <div class="cathead">
-      <div><p class="eyebrow">Catálogo 2026 – 2027</p><h2>Favoritas de la colección</h2></div>
+      <div><p class="eyebrow" id="homeEyebrow">Catálogo 2026 – 2027</p><h2 id="homeTitle">Favoritas de la colección</h2></div>
       <div class="catlinks" id="catlinks"></div>
     </div>
     <div class="grid" id="featured"></div>
-    <div class="more"><a class="ghost" href="#coleccion">Ver toda la colección <span id="totalCount"></span></a></div>
+    <div class="more"><a class="ghost" id="seeAll" href="#coleccion">Ver toda la colección <span id="totalCount"></span></a></div>
   </section>
 
   <section class="pedido" id="pedido">
@@ -342,62 +351,107 @@ const RAW=[
 ];
 const P=RAW.map((r,i)=>({id:"p"+String(i+1).padStart(2,"0"),n:r[0],c:r[1],p:r[2],out:!!r[3],
   colors:r[4].map(x=>({name:x.replace("!",""),out:x[0]==="!"})),d:r[5],spec:r[6]}));
-P.forEach(p=>p.img=`img/${p.id}.jpg`);
+P.forEach(p=>{p.img=`img/${p.id}.jpg`;p.line="alquimia"});
+
+/* Colección Plata 950: [nombre, categoría, precio, agotado, tamaño, descripción] */
+const PLATA=[
+["Argollas Grandes","arete",75,0,"3.5 cm de diámetro","Argollas clásicas de plata 950, lisas y brillantes."],
+["Argollas Medianas con Detalle","arete",60,0,"2 cm de diámetro","Argollas medianas de plata 950 con un detalle trabajado al frente."],
+["Argollas Forma U","arete",50,1,"1.5 cm de diámetro","Argollas pequeñas de plata 950 en forma de U."],
+["Argollas Forma U con Detalle","arete",50,1,"1.5 cm de diámetro","Argollas pequeñas de plata 950 en forma de U, con detalle."],
+["Aretes Reversibles Corazón Negro","arete",50,0,"Pequeño","Aretes reversibles de plata 950 con corazón negro."],
+["Aretes Reversibles Flor Arcoíris","arete",50,1,"Pequeño","Aretes reversibles de plata 950 con flor de colores."],
+["Aretes Reversibles Corazón Rojo","arete",50,0,"Pequeño","Aretes reversibles de plata 950 con corazón rojo."],
+["Aretes Reversibles Corazón Blanco","arete",50,0,"Pequeño","Aretes reversibles de plata 950 con corazón blanco."],
+["Aretes Reversibles Nudo de Bruja","arete",50,0,"Pequeño","Aretes reversibles de plata 950 con nudo de bruja."],
+["Pulsera Murano Colores Variados","pulsera",75,0,"19 cm","Pulsera de plata 950 con cuentas murano de colores variados."],
+["Pulsera Murano Lila Pastel","pulsera",75,0,"19 cm","Pulsera de plata 950 con cuentas murano lila pastel."],
+["Pulsera Murano Morado","pulsera",65,0,"19 cm","Pulsera de plata 950 con cuentas murano moradas."],
+["Pulsera Murano Negro","pulsera",65,0,"19 cm","Pulsera de plata 950 con cuentas murano negras."],
+["Pulsera Murano Celeste Pastel","pulsera",75,1,"19 cm","Pulsera de plata 950 con cuentas murano celeste pastel."],
+["Pulsera Murano Verde","pulsera",70,0,"17 cm","Pulsera de plata 950 con cuentas murano verdes."],
+["Pulsera Gemas Fucsia","pulsera",85,0,"20 cm","Pulsera de plata 950 con pequeñas gemas circulares fucsia."],
+["Pulsera Gemas Color Variado","pulsera",85,0,"20 cm","Pulsera de plata 950 con pequeñas gemas circulares de colores."],
+["Pulsera Siete Chakras","pulsera",75,0,"19 cm","Pulsera de plata 950 con piedras de los siete chakras."],
+["Pulsera Nudo de Bruja","pulsera",130,0,"20 cm","Pulsera de plata 950 con eslabones de nudo de bruja."],
+["Pulsera Shakiras Delgada","pulsera",70,0,"20 cm","Pulsera delgada de plata 950 estilo shakira."],
+["Pulsera Charms Amor","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms de amor."],
+["Pulsera Charms Viajera","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms de viaje."],
+["Pulsera Charms Girl","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms femeninos."]
+];
+PLATA.forEach((r,i)=>{const id="s"+String(i+1).padStart(2,"0");
+  P.push({id,n:r[0],c:r[1],p:r[2],out:!!r[3],colors:[],d:r[5],spec:["Plata 950","Tamaño: "+r[4]],size:r[4],img:`img/${id}.jpg`,line:"plata"})});
+const LINES={alquimia:{name:"Joyas Alquimia",cats:{anillo:"Anillos",arete:"Aretes",collar:"Collares",pulsera:"Pulseras"},eyebrow:"Catálogo 2026 – 2027"},
+  plata:{name:"Colección Plata 950",cats:{arete:"Argollas y aretes",pulsera:"Pulseras"},eyebrow:"Joyería luxury · Plata 950"}};
+const catName=p=>LINES[p.line].cats[p.c];
 
 const $=id=>document.getElementById(id);
 const soles=n=>"S/ "+n.toFixed(2);
 const sw=c=>COL[c]||"#ccc";
 
 /* catálogo */
-let cat="todo",onlyStock=false;
+let cat="todo",line="alquimia",homeLine="alquimia",onlyStock=false;
 try{onlyStock=localStorage.getItem("ae-stock")==="1"}catch(e){}
 $("onlyStock").checked=onlyStock;
+const SLUG={alquimia:{todo:"coleccion",anillo:"anillos",arete:"aretes",collar:"collares",pulsera:"pulseras"},plata:{todo:"plata",arete:"plata-aretes",pulsera:"plata-pulseras"}};
+const VIEWS={};Object.entries(SLUG).forEach(([l,m])=>Object.entries(m).forEach(([c,h])=>VIEWS[h]=[l,c]));
+const lineTabs=(sel,el)=>{el.innerHTML=Object.entries(LINES).map(([k,v])=>`<button role="tab" data-line="${k}" aria-selected="${k===sel}">${v.name}<small>${P.filter(p=>p.line===k).length}</small></button>`).join("")};
 function renderFilters(){
-  const opts={todo:"Todo",...CATS};
-  $("filters").innerHTML=Object.entries(opts).map(([k,v])=>{const n=P.filter(p=>(k==="todo"||p.c===k)&&(!onlyStock||!p.out)).length;
+  const opts={todo:"Todo",...LINES[line].cats};
+  $("filters").innerHTML=Object.entries(opts).map(([k,v])=>{const n=P.filter(p=>p.line===line&&(k==="todo"||p.c===k)&&(!onlyStock||!p.out)).length;
     return `<button data-c="${k}" aria-pressed="${k===cat}">${v}<sup>${n}</sup></button>`}).join("");
 }
 const card=p=>`<button class="card${p.out?" out":""}" data-id="${p.id}">
   <div class="pic"><img src="${p.img}" alt="${p.n}" loading="lazy">${p.out?'<span class="badge">Agotado</span>':""}</div>
-  <h3>${p.n}</h3>
+  <h3>${p.n}</h3>${p.size?`<span class="sz">Plata 950 · ${p.size}</span>`:""}
   <div class="meta"><span class="price">${soles(p.p)}</span><span class="dots">${p.colors.map(c=>`<i class="dot" style="background:${sw(c.name)}" title="${c.name}"></i>`).join("")}</span></div>
 </button>`;
 $("grid").innerHTML=P.map(card).join("");
 
 /* inicio: solo unas cuantas piezas */
-const FEATURED=["p01","p08","p18","p20","p21","p29","p47","p49"];
-$("featured").innerHTML=FEATURED.map(id=>card(P.find(p=>p.id===id))).join("");
-$("totalCount").textContent=`(${P.length})`;
-const SLUG={anillo:"anillos",arete:"aretes",collar:"collares",pulsera:"pulseras"};
-$("catlinks").innerHTML=Object.entries(CATS).map(([k,v])=>`<a href="#${SLUG[k]}">${v}<sup>${P.filter(p=>p.c===k).length}</sup></a>`).join("");
+const FEATURED={alquimia:["p01","p08","p18","p20","p21","p29","p47","p49"],plata:["s01","s02","s05","s07","s10","s13","s19","s21"]};
+function renderHome(){
+  lineTabs(homeLine,$("homeLines"));
+  $("featured").innerHTML=FEATURED[homeLine].map(id=>card(P.find(p=>p.id===id))).join("");
+  const n=P.filter(p=>p.line===homeLine).length;
+  $("homeEyebrow").textContent=LINES[homeLine].eyebrow;
+  $("homeTitle").textContent=homeLine==="plata"?"Favoritas en plata 950":"Favoritas de la colección";
+  $("seeAll").href="#"+SLUG[homeLine].todo;$("seeAll").firstChild.textContent=homeLine==="plata"?"Ver toda la colección Plata 950 ":"Ver toda la colección ";
+  $("totalCount").textContent=`(${n})`;
+  $("catlinks").innerHTML=Object.entries(LINES[homeLine].cats).map(([k,v])=>`<a href="#${SLUG[homeLine][k]}">${v}<sup>${P.filter(p=>p.line===homeLine&&p.c===k).length}</sup></a>`).join("");
+}
+$("homeLines").onclick=e=>{const b=e.target.closest("[data-line]");if(b){homeLine=b.dataset.line;renderHome()}};
+$("colLines").onclick=e=>{const b=e.target.closest("[data-line]");if(b)location.hash=SLUG[b.dataset.line].todo};
+renderHome();
 
 function applyFilter(){
   let shown=0;
   $("grid").querySelectorAll(".card").forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);
-    const ok=(cat==="todo"||p.c===cat)&&(!onlyStock||!p.out);el.classList.toggle("hide",!ok);if(ok)shown++});
-  $("none").classList.toggle("hide",shown>0);renderFilters();
-  const inCat=P.filter(p=>cat==="todo"||p.c===cat);
-  $("colTitle").textContent=cat==="todo"?"La colección":CATS[cat];
+    const ok=p.line===line&&(cat==="todo"||p.c===cat)&&(!onlyStock||!p.out);el.classList.toggle("hide",!ok);if(ok)shown++});
+  $("none").classList.toggle("hide",shown>0);renderFilters();lineTabs(line,$("colLines"));
+  const inCat=P.filter(p=>p.line===line&&(cat==="todo"||p.c===cat));
+  $("colEyebrow").textContent=LINES[line].eyebrow;
+  $("colTitle").textContent=cat==="todo"?LINES[line].name:LINES[line].cats[cat];
   $("colCount").textContent=`${inCat.length} piezas · ${inCat.filter(p=>!p.out).length} disponibles`;
 }
 $("filters").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;
-  const h=b.dataset.c==="todo"?"coleccion":SLUG[b.dataset.c];
+  const h=SLUG[line][b.dataset.c];
   if(location.hash!=="#"+h){location.hash=h}else{cat=b.dataset.c;applyFilter()}};
 $("onlyStock").onchange=e=>{onlyStock=e.target.checked;try{localStorage.setItem("ae-stock",onlyStock?"1":"0")}catch(_){}applyFilter()};
 const openCard=e=>{const c=e.target.closest(".card");if(c)openModal(c.dataset.id)};
 $("grid").onclick=openCard;$("featured").onclick=openCard;
 
 /* vistas: inicio y colección interna */
-const VIEWS={coleccion:"todo",anillos:"anillo",aretes:"arete",collares:"collar",pulseras:"pulsera"};
 let lastView=null;
 function route(){
   const h=location.hash.slice(1);closeAll();
   if(h in VIEWS){
-    cat=VIEWS[h];applyFilter();
-    $("viewCol").hidden=false;$("viewHome").hidden=true;$("navCol").setAttribute("aria-current","page");
+    [line,cat]=VIEWS[h];applyFilter();
+    $("viewCol").hidden=false;$("viewHome").hidden=true;
+    $("navCol").toggleAttribute("aria-current",line==="alquimia");$("navPlata").toggleAttribute("aria-current",line==="plata");
     if(lastView!=="col")window.scrollTo(0,0);lastView="col";
   }else{
-    $("viewCol").hidden=true;$("viewHome").hidden=false;$("navCol").removeAttribute("aria-current");
+    $("viewCol").hidden=true;$("viewHome").hidden=false;$("navCol").removeAttribute("aria-current");$("navPlata").removeAttribute("aria-current");
     const t=h&&document.getElementById(h);
     if(t&&h!=="inicio")t.scrollIntoView();else window.scrollTo(0,0);
     lastView="home";
@@ -415,7 +469,7 @@ function drawColors(){
 $("mColors").onclick=e=>{const b=e.target.closest("[data-col]");if(b&&!b.disabled){mColor=b.dataset.col;drawColors()}};
 function openModal(id){
   cur=P.find(p=>p.id===id);const free=cur.colors.find(c=>!c.out);mColor=free?free.name:null;
-  $("mImg").src=cur.img;$("mImg").alt=cur.n;$("mCat").textContent=CATS[cur.c]+(cur.out?" · Agotado":"");
+  $("mImg").src=cur.img;$("mImg").alt=cur.n;$("mCat").textContent=(cur.line==="plata"?"Plata 950 · ":"")+catName(cur)+(cur.out?" · Agotado":"");
   $("mTitle").textContent=cur.n;$("mDesc").textContent=cur.d;$("mPrice").textContent=soles(cur.p);
   $("mSpec").innerHTML=cur.spec.map(s=>`<span>${s}</span>`).join("");
   drawColors();
@@ -437,7 +491,7 @@ function orderText(){
 function renderCart(){
   const n=cart.reduce((a,i)=>a+i.q,0),tot=cart.reduce((a,i)=>a+i.q*P.find(x=>x.id===i.id).p,0);
   $("count").textContent=n;$("total").textContent=soles(tot);
-  $("items").innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="item"><img src="${p.img}" alt=""><div>${p.n}<small>${i.col||CATS[p.c]}</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*p.p)}</span></div>`}).join("")
+  $("items").innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="item"><img src="${p.img}" alt=""><div>${p.n}<small>${i.col||(p.line==="plata"?"Plata 950 · "+p.size:CATS[p.c])}</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*p.p)}</span></div>`}).join("")
     :`<p class="none">Tu bolsa está vacía. Elige tus joyas en la colección.</p>`;
   $("wa").href="https://wa.me/51933682846"+(cart.length?"?text="+encodeURIComponent(orderText()):"");
   $("copy").disabled=!cart.length;save();
