@@ -323,7 +323,7 @@ const RAW=[
 ["Collar Ojo Turco Swarovski","collar",38,0,[],"Collar con dije de ojo turco, de acabado lujoso y duradero.",[AC,WP]],
 ["Collar Corazón Murano","collar",35,1,[],"Collar de piedras murano con dije de corazón.",[AC]],
 ["Collar Avión Dorado","collar",38,1,[],"Collar con dije de avión, de acabado lujoso y duradero.",[AC,WP,ORO]],
-["Collar Ojo Turco Blanco Plateado","collar",38,0,[],"Collar plateado con dije de ojo turco blanco.",[AC,WP]],
+["Collar Ojo Turco Blanco Plateado","collar",38,1,[],"Collar plateado con dije de ojo turco blanco.",[AC,WP]],
 ["Collar Oso Dorado","collar",38,1,[],"Collar con dije de osito y corazón rojo.",[AC,WP,ORO]],
 ["Collar Corazón Dorado","collar",38,1,[],"Collar fino con dije de corazón.",[AC,WP,ORO]],
 ["Collar Círculo Swarovski","collar",38,1,[],"Collar con dije circular de cristal.",[AC,WP,ORO]],
@@ -373,10 +373,10 @@ const PLATA=[
 ["Pulsera Murano Verde","pulsera",70,0,"17 cm","Pulsera de plata 950 con cuentas murano verdes."],
 ["Pulsera Gemas Fucsia","pulsera",85,0,"20 cm","Pulsera de plata 950 con pequeñas gemas circulares fucsia."],
 ["Pulsera Gemas Color Variado","pulsera",85,0,"20 cm","Pulsera de plata 950 con pequeñas gemas circulares de colores."],
-["Pulsera Siete Chakras","pulsera",75,0,"19 cm","Pulsera de plata 950 con piedras de los siete chakras."],
+["Pulsera Siete Chakras","pulsera",75,1,"19 cm","Pulsera de plata 950 con piedras de los siete chakras."],
 ["Pulsera Nudo de Bruja","pulsera",130,0,"20 cm","Pulsera de plata 950 con eslabones de nudo de bruja."],
-["Pulsera Shakiras Delgada","pulsera",70,0,"20 cm","Pulsera delgada de plata 950 estilo shakira."],
-["Pulsera Charms Amor","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms de amor."],
+["Pulsera Shakiras Delgada","pulsera",70,1,"20 cm","Pulsera delgada de plata 950 estilo shakira."],
+["Pulsera Charms Amor","pulsera",170,1,"20 cm","Pulsera de plata 950 con charms de amor."],
 ["Pulsera Charms Viajera","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms de viaje."],
 ["Pulsera Charms Girl","pulsera",170,0,"20 cm","Pulsera de plata 950 con charms femeninos."]
 ];
@@ -410,7 +410,7 @@ const card=p=>`<button class="card${p.out?" out":""}" data-id="${p.id}">
 $("grid").innerHTML=P.map(card).join("");
 
 /* inicio: solo unas cuantas piezas */
-const FEATURED={alquimia:["p01","p08","p18","p20","p21","p29","p47","p49"],plata:["s01","s02","s05","s07","s10","s13","s19","s21"]};
+const FEATURED={alquimia:["p01","p08","p18","p20","p21","p29","p47","p49"],plata:["s01","s02","s05","s07","s10","s13","s19","s22"]};
 function renderHome(){
   lineTabs(homeLine,$("homeLines"));
   $("featured").innerHTML=FEATURED[homeLine].map(id=>card(P.find(p=>p.id===id))).join("");

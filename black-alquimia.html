@@ -58,7 +58,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .slide::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center 45%/cover no-repeat}
 .slide::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--tint)}
 .sl1{--img:url(img/banner.jpg);--tint:linear-gradient(180deg,rgba(13,40,29,.66),rgba(13,40,29,.8) 58%,rgba(9,28,20,.94))}
-.sl2{--img:url(img/s21.jpg);--tint:linear-gradient(180deg,rgba(30,36,44,.6),rgba(26,32,40,.8) 58%,rgba(16,20,26,.94))}
+.sl2{--img:url(img/s22.jpg);--tint:linear-gradient(180deg,rgba(30,36,44,.6),rgba(26,32,40,.8) 58%,rgba(16,20,26,.94))}
 .sarrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,241,236,.45);background:rgba(20,16,12,.25);color:#f4f1ec;font-size:1.5rem;line-height:1;padding:0 0 3px;cursor:pointer;transition:background .2s}
 .sarrow:hover{background:rgba(244,241,236,.18)}
 .sarrow.prev{left:max(16px,env(safe-area-inset-left,0px))}
@@ -409,7 +409,6 @@ const D=[
  ["p18","Arete Corazón","arete",35],
  ["p20","Arete Estrella","arete",38],
  ["p21","Collar Ojo Turco Swarovski","collar",38],
- ["p24","Collar Ojo Turco Blanco Plateado","collar",38],
  ["p28","Collar Oso Plateado","collar",38],
  ["p29","Collar Corazón Colores Swarovski","collar",38],
  ["p31","Collar Ojo Turco Azul Plateado","collar",38],
@@ -430,9 +429,9 @@ const D=[
  ["s10","Pulsera Murano Colores Variados","pulsera",75,"19 cm"],["s11","Pulsera Murano Lila Pastel","pulsera",75,"19 cm"],
  ["s12","Pulsera Murano Morado","pulsera",65,"19 cm"],["s13","Pulsera Murano Negro","pulsera",65,"19 cm"],
  ["s15","Pulsera Murano Verde","pulsera",70,"17 cm"],["s16","Pulsera Gemas Fucsia","pulsera",85,"20 cm"],
- ["s17","Pulsera Gemas Color Variado","pulsera",85,"20 cm"],["s18","Pulsera Siete Chakras","pulsera",75,"19 cm"],
- ["s19","Pulsera Nudo de Bruja","pulsera",130,"20 cm"],["s20","Pulsera Shakiras Delgada","pulsera",70,"20 cm"],
- ["s21","Pulsera Charms Amor","pulsera",170,"20 cm"],["s22","Pulsera Charms Viajera","pulsera",170,"20 cm"],
+ ["s17","Pulsera Gemas Color Variado","pulsera",85,"20 cm"],
+ ["s19","Pulsera Nudo de Bruja","pulsera",130,"20 cm"],
+ ["s22","Pulsera Charms Viajera","pulsera",170,"20 cm"],
  ["s23","Pulsera Charms Girl","pulsera",170,"20 cm"]
 ].forEach(([id,n,c,p,size])=>D.push({id,n,c,p,cols:[],o:10,line:"plata",size,f:Math.round(p*90)/100}));
 const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:CATS},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}}};
