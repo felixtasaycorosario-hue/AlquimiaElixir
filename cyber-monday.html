@@ -317,7 +317,7 @@ footer a:hover{color:var(--accent)}
   <div class="sumbottom">
   <p class="soonpill">Ya disponible · Nueva colección</p>
   <p class="sumbig"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg>SUMMER<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg></p>
-  <a class="cta" href="#ofertas" data-goline="verano">Ver colección Verano</a>
+  <a class="cta" href="#ofertas" data-goline="alquimia">Ver colección Verano</a>
   </div>
   </div>
   </section>
@@ -347,6 +347,7 @@ footer a:hover{color:var(--accent)}
     <ul>
       <li>Válido del 1 al 31 de diciembre de 2026, o hasta agotar stock.</li>
       <li>15% de descuento en todas las piezas disponibles de Joyas Alquimia (colección 2026 – 2027) y 10% en la Colección Plata 950.</li>
+      <li>Las piezas de la Colección Verano 2027, marcadas como "Nuevo", están a precio normal.</li>
       <li>No se acumula con otras promociones.</li>
       <li>El pedido se confirma por WhatsApp y se separa al realizar la transferencia. Entrega en 3 a 5 días hábiles.</li>
     </ul>
@@ -361,7 +362,7 @@ footer a:hover{color:var(--accent)}
     </div>
     <div class="sea">
       <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#9ccbc5" fill-opacity=".75" d="M0 16 C150 2 300 2 450 14 S750 30 900 14 S1100 0 1200 12 V30 H0Z"/><path fill="#6fb0ae" d="M0 22 C200 10 350 12 520 22 S850 32 1000 20 S1150 14 1200 20 V30 H0Z"/></svg>
-      <a class="cta2" href="#ofertas" data-goline="verano">Ver la colección</a>
+      <a class="cta2" href="#ofertas" data-goline="alquimia">Ver la colección</a>
     </div>
   </section>
 
@@ -435,7 +436,7 @@ const D=[
  ["s22","Pulsera Charms Viajera","pulsera",170,"20 cm"],
  ["s23","Pulsera Charms Girl","pulsera",170,"20 cm"]
 ].forEach(([id,n,c,p,size])=>D.push({id,n,c,p,cols:[],o:10,line:"plata",size,f:Math.round(p*90)/100}));
-/* Colección Verano 2027: precio normal, sin descuento */
+/* Colección Verano 2027: dentro de Joyas Alquimia, a precio normal */
 [["v02", "Collar Corazón Sol", "collar", 42.9],
  ["v03", "Collar Jade Verde", "collar", 42.9],
  ["v04", "Collar Jade Palo Rosa", "collar", 42.9],
@@ -458,8 +459,8 @@ const D=[
  ["v41", "Pañoleta Sabrina", "panoleta", 35.9],
  ["v42", "Pañoleta Tezza", "panoleta", 35.9],
  ["v43", "Pañoleta Ursula", "panoleta", 35.9],
- ["v45", "Pañoleta Catalina", "panoleta", 35.9]].forEach(([id,n,c,p])=>D.push({id,n,c,p,cols:[],o:0,line:"verano",f:p}));
-const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:CATS},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}},verano:{name:"Verano 2027",off:0,cats:{collar:"Collares",pulsera:"Pulseras",earcuff:"Earcuff",lentes:"Lentes",panoleta:"Pañoletas"}}};
+ ["v45", "Pañoleta Catalina", "panoleta", 35.9]].forEach(([id,n,c,p])=>D.push({id,n,c,p,cols:[],o:0,line:"alquimia",f:p}));
+const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:{...CATS,earcuff:"Earcuff",lentes:"Lentes",panoleta:"Pañoletas"}},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}}};
 
 const $=id=>document.getElementById(id);
 const soles=n=>"S/ "+n.toFixed(2);
