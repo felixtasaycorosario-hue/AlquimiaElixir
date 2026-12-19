@@ -137,7 +137,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .lines button em{font-style:normal;font-weight:500;color:var(--red);margin-left:6px}
 .lines button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
 .lines button[aria-selected="true"] em{color:inherit}
-@media (max-width:480px){.lines{display:flex}.lines button{flex:1;padding:9px 6px;font-size:.82rem}}
+.head > div{min-width:0;max-width:100%}
+@media (max-width:480px){.lines{display:flex;overflow-x:auto;scrollbar-width:none}.lines::-webkit-scrollbar{display:none}.lines button{flex:none;padding:9px 12px;font-size:.82rem}}
 .card .sz{font-size:.8rem;color:var(--muted);margin-top:-6px}
 .black{font-family:var(--body);font-style:italic;font-weight:700;font-size:clamp(1.5rem,3.6vw,2.4rem);letter-spacing:.06em;line-height:1;color:var(--ink);
   -webkit-text-stroke:1px var(--paper);text-shadow:0 1px 0 rgba(244,241,236,.25)}
@@ -316,7 +317,7 @@ footer a:hover{color:var(--accent)}
   <div class="sumbottom">
   <p class="soonpill">Ya disponible · Nueva colección</p>
   <p class="sumbig"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg>SUMMER<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 3l20 6M2 12h24M4 21l20-6" fill="none" stroke="#f6ea2e" stroke-width="3" stroke-linecap="round"/></svg></p>
-  <a class="cta" href="index.html#verano">Ver colección Verano</a>
+  <a class="cta" href="#ofertas" data-goline="verano">Ver colección Verano</a>
   </div>
   </div>
   </section>
@@ -360,7 +361,7 @@ footer a:hover{color:var(--accent)}
     </div>
     <div class="sea">
       <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#9ccbc5" fill-opacity=".75" d="M0 16 C150 2 300 2 450 14 S750 30 900 14 S1100 0 1200 12 V30 H0Z"/><path fill="#6fb0ae" d="M0 22 C200 10 350 12 520 22 S850 32 1000 20 S1150 14 1200 20 V30 H0Z"/></svg>
-      <a class="cta2" href="index.html#verano">Ver la colección</a>
+      <a class="cta2" href="#ofertas" data-goline="verano">Ver la colección</a>
     </div>
   </section>
 
@@ -434,7 +435,31 @@ const D=[
  ["s22","Pulsera Charms Viajera","pulsera",170,"20 cm"],
  ["s23","Pulsera Charms Girl","pulsera",170,"20 cm"]
 ].forEach(([id,n,c,p,size])=>D.push({id,n,c,p,cols:[],o:10,line:"plata",size,f:Math.round(p*90)/100}));
-const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:CATS},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}}};
+/* Colección Verano 2027: precio normal, sin descuento */
+[["v02", "Collar Corazón Sol", "collar", 42.9],
+ ["v03", "Collar Jade Verde", "collar", 42.9],
+ ["v04", "Collar Jade Palo Rosa", "collar", 42.9],
+ ["v06", "Pulsera Lucero", "pulsera", 36.9],
+ ["v14", "Pulsera Lucero Verde", "pulsera", 30.9],
+ ["v16", "Earcuff Amapola", "earcuff", 24.9],
+ ["v21", "Earcuff Romina Plata", "earcuff", 24.9],
+ ["v23", "Earcuff Melissa", "earcuff", 24.9],
+ ["v27", "Lentes Camila Brown", "lentes", 38.9],
+ ["v28", "Lentes Camila Animal Prints", "lentes", 38.9],
+ ["v29", "Lentes Camila Gris", "lentes", 38.9],
+ ["v30", "Lentes Camila Black & Brown", "lentes", 38.9],
+ ["v34", "Lentes Zoé Animal Prints", "lentes", 38.9],
+ ["v35", "Lentes Zoé Caramelo", "lentes", 38.9],
+ ["v36", "Pañoleta Isabella", "panoleta", 35.9],
+ ["v37", "Pañoleta Julieta", "panoleta", 35.9],
+ ["v38", "Pañoleta Romina", "panoleta", 35.9],
+ ["v39", "Pañoleta Martina", "panoleta", 35.9],
+ ["v40", "Pañoleta Amapola", "panoleta", 35.9],
+ ["v41", "Pañoleta Sabrina", "panoleta", 35.9],
+ ["v42", "Pañoleta Tezza", "panoleta", 35.9],
+ ["v43", "Pañoleta Ursula", "panoleta", 35.9],
+ ["v45", "Pañoleta Catalina", "panoleta", 35.9]].forEach(([id,n,c,p])=>D.push({id,n,c,p,cols:[],o:0,line:"verano",f:p}));
+const LINES={alquimia:{name:"Joyas Alquimia",off:15,cats:CATS},plata:{name:"Plata 950",off:10,cats:{arete:"Argollas y aretes",pulsera:"Pulseras"}},verano:{name:"Verano 2027",off:0,cats:{collar:"Collares",pulsera:"Pulseras",earcuff:"Earcuff",lentes:"Lentes",panoleta:"Pañoletas"}}};
 
 const $=id=>document.getElementById(id);
 const soles=n=>"S/ "+n.toFixed(2);
@@ -445,13 +470,14 @@ let tab="todo",line="alquimia";
 function renderTabs(){
   const o={todo:"Todo",...LINES[line].cats},L=D.filter(d=>d.line===line);
   $("tabs").innerHTML=Object.entries(o).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===tab}">${v}<sup>${k==="todo"?L.length:L.filter(d=>d.c===k).length}</sup></button>`).join("");
-  $("lines").innerHTML=Object.entries(LINES).map(([k,v])=>`<button role="tab" data-line="${k}" aria-selected="${k===line}">${v.name}<em>−${v.off}%</em></button>`).join("");
-  $("dealsEyebrow").textContent=LINES[line].name+" al "+LINES[line].off+"%";
+  $("lines").innerHTML=Object.entries(LINES).map(([k,v])=>`<button role="tab" data-line="${k}" aria-selected="${k===line}">${v.name}<em>${v.off?"−"+v.off+"%":"Nuevo"}</em></button>`).join("");
+  $("dealsEyebrow").textContent=LINES[line].off?LINES[line].name+" al "+LINES[line].off+"%":"Nueva colección Verano 2027";
+  {const L=$("lines"),s=L.querySelector('[aria-selected="true"]');if(s)L.scrollLeft=s.offsetLeft-L.offsetLeft-8;}
 }
 $("grid").innerHTML=D.map(d=>`<article class="card" data-c="${d.c}" data-line="${d.line}">
-  <button class="pic" data-zoom="${d.id}" aria-label="Ampliar foto de ${d.n}"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">−${d.o}%</span><span class="zbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+  <button class="pic" data-zoom="${d.id}" aria-label="Ampliar foto de ${d.n}"><img src="img/${d.id}.jpg" alt="${d.n}" loading="lazy"><span class="tag">${d.o?"−"+d.o+"%":"Nuevo"}</span><span class="zbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
   <h3>${d.n}</h3>${d.size?`<span class="sz">Plata 950 · ${d.size}</span>`:""}
-  <div class="prices"><b>${soles(d.f)}</b><s>${soles(d.p)}</s></div>
+  <div class="prices"><b>${soles(d.f)}</b>${d.o?`<s>${soles(d.p)}</s>`:""}</div>
   <div class="row">${d.cols.length>1?`<select id="col-${d.id}" aria-label="Color de ${d.n}">${d.cols.map(c=>`<option>${c}</option>`).join("")}</select>`:""}<button class="add" data-add="${d.id}">Añadir</button></div>
 </article>`).join("");
 function applyTab(){document.querySelectorAll("#grid .card").forEach(c=>c.classList.toggle("hide",c.dataset.line!==line||(tab!=="todo"&&c.dataset.c!==tab)));renderTabs()}
@@ -464,14 +490,14 @@ applyTab();
 let cart=[];try{cart=(JSON.parse(localStorage.getItem("ae-black"))||[]).filter(i=>D.some(d=>d.id===i.id))}catch(e){}
 const get=id=>D.find(d=>d.id===id);
 function text(){
-  const l=cart.map(i=>{const d=get(i.id);return `• ${i.q} x ${d.n}${i.col?" ("+i.col+")":""} (−${d.o}%) – ${soles(i.q*d.f)}`});
+  const l=cart.map(i=>{const d=get(i.id);return `• ${i.q} x ${d.n}${i.col?" ("+i.col+")":""}${d.o?" (−"+d.o+"%)":""} – ${soles(i.q*d.f)}`});
   const tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
   return `Hola Alquimia Elixir, quiero hacer este pedido de Navidad:\n${l.join("\n")}\nTotal: ${soles(tot)}`;
 }
 function renderCart(){
   const n=cart.reduce((a,i)=>a+i.q,0),tot=cart.reduce((a,i)=>a+i.q*get(i.id).f,0);
   $("count").textContent=n;$("total").textContent=soles(tot);
-  $("items").innerHTML=cart.length?cart.map((i,k)=>{const d=get(i.id);return `<div class="item"><img src="img/${d.id}.jpg" alt=""><div>${d.n}<small>${i.col?i.col+" · ":""}−${d.o}% · ${soles(d.f)} c/u</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*d.f)}</span></div>`}).join("")
+  $("items").innerHTML=cart.length?cart.map((i,k)=>{const d=get(i.id);return `<div class="item"><img src="img/${d.id}.jpg" alt=""><div>${d.n}<small>${i.col?i.col+" · ":""}${d.o?"−"+d.o+"% · ":""}${soles(d.f)} c/u</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-k="${k}" data-d="1" aria-label="Añadir uno">+</button></div></div><span class="p">${soles(i.q*d.f)}</span></div>`}).join("")
     :`<p class="empty">Tu bolsa está vacía. Elige tus regalos con descuento.</p>`;
   $("wa").href="https://wa.me/51933682846"+(cart.length?"?text="+encodeURIComponent(text()):"");
   $("copy").disabled=!cart.length;
